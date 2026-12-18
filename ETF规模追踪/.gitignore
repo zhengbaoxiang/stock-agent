@@ -1,0 +1,20 @@
+# ETF规模追踪 · 模块级 .gitignore
+# 2026-12-18 从 sixFactor/ 上移至仓库根，沿用原 sixFactor/.gitignore 的产物忽略口径
+# 只留代码（*.py / *.js）与文档（*.md），行情缓存 / 报告 / 图片一律不入库
+
+# --- 数据产物（csv/json/png/html/zip/txt）不入库 ---
+*.csv
+*.json
+*.png
+*.zip
+*.txt
+*.html
+
+# --- 生成目录 / 旧归档（可重跑 / 可重拉）---
+_archive_*/
+output/
+data/
+
+# --- 本地过程文件 ---
+_*.py
+.workbuddy/
