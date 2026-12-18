@@ -1,0 +1,42 @@
+__pycache__/
+*.pyc
+
+# ===== 2026-12-10 18:50 老大钦定「E 方案：仓库只留代码+文档」 =====
+# 覆盖并作废此前 2026-12-09「data/ 全部入库」指令。原因:
+#   1) .git 体积失控(改写前 100M,91% 是 csv/png 行情与回测图)
+#   2) push 大包被网络掐断(47M pack 连续失败 3 次)
+#   3) 私密持仓台账(buy_stock/closed_stock/trade_ops)+持仓报告 html 含真实盈亏,
+#      不应进版本库(铁律:持仓、操作思路不外传)
+#   4) 数据全部可再生:行情 cron 每日重拉、回测图与产物一键重跑
+# 现在入库范围 = 仅 *.py / *.md / .gitignore(代码+文档)
+# 数据与产物仍完整保留在本地磁盘(不删除),仅不进版本库。
+# 本地留档另见 .workbuddy/memory/ 与 artifacts/(两者均已 gitignore)
+
+# --- 数据产物(csv/json/png/zip/txt/html)一律不入库 ---
+*.csv
+*.json
+*.png
+*.zip
+*.txt
+*.html
+
+# --- 生成目录整体不入库(可重跑/可重拉) ---
+data/
+artifacts/
+output/
+
+# --- 本地留档目录（含历史归档 zip，不入库）---
+docs/history/
+
+# 注:仓库根级废弃子项目(selectstocktask / xquant / myExtension 等)的
+#     忽略规则写在仓库根 .gitignore —— 本文件以 / 开头的路径是相对
+#     sixFactor/ 的,写在这里对根级目录无效(2026-12-10 踩坑已修)。
+
+# --- 本地过程文件 ---
+trash/
+_*.py
+.trash_*/
+.workbuddy/
+
+# 例外:文档目录里的非代码附件若确需入库,用 ! 显式放行(当前无此需求)
+# 例: !docs/figures/*.png

@@ -1,0 +1,27 @@
+
+_*.bak
+_*.bak.trash
+_*.py       # 临时 Python 脚本(调试/fix/mock),不入库
+
+# trash/ 目录:所有 .deleted-时间戳 的软删备份(物理还在但内容已清空,不入库)
+trash/
+# __pycache__:Python 编译产物
+__pycache__/
+# 编辑器临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+.trash/
+backtest/output/
+
+# 第39回脚本目录的中间产物（正式结果统一归档到 docs/data/）
+scripts/backtest_r39/*.json
+scripts/backtest_r39/*.md.txt
+scripts/backtest_r39/r39_tables.md
+scripts/backtest_r39/shadow_old/
+scripts/backtest_r40/*.json
+scripts/backtest_r40/r40_tables.md
+scripts/backtest_r41/*.json
+# r41 continuous/yearly detail CSVs (intermediate), archived summary lives in docs/data/
+scripts/backtest_r41/out/
